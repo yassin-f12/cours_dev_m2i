@@ -6,6 +6,33 @@ class MovieModel extends Model
 {
   protected string $table = "movie";
 
+  public function addMovie(string $title, string $summary, int $year, int | null $minutes, string | null $picture, int | null $category): bool
+  {
+    try {
+      $request = $this->pdo->prepare(
+        "INSERT INTO movie (
+        title,
+        summary,
+        movie_year,
+        movie_time,
+        picture,
+        id_category
+      ) VALUES (?, ?, ?, ?, ?, ?)"
+      );
+
+      return $request->execute([
+        $title,
+        $summary,
+        $year,
+        $minutes,
+        $picture,
+        $category
+      ]);
+    } catch (\PDOException $e) {
+      return false;
+    }
+  }
+
   public function getAllMovies(
     string $search = '',
     string $category = '',
@@ -60,7 +87,7 @@ class MovieModel extends Model
       $request->execute($params);
 
       return $request->fetchAll();
-    } catch (Exception $e) {
+    } catch (\PDOException $e) {
       return null;
     }
   }
@@ -78,7 +105,7 @@ class MovieModel extends Model
       $result = $request->fetch();
 
       return $result;
-    } catch (Exception $e) {
+    } catch (\PDOException $e) {
       return null;
     }
   }
@@ -92,7 +119,7 @@ class MovieModel extends Model
         WHERE id = ?"
       );
       return $request->execute([$id]);
-    } catch (Exception $e) {
+    } catch (\PDOException $e) {
       return false;
     }
   }
@@ -107,7 +134,7 @@ class MovieModel extends Model
       );
       $result = $request->execute([$rank, $id]);
       return $result;
-    } catch (Exception $e) {
+    } catch (\PDOException $e) {
       return false;
     }
   }

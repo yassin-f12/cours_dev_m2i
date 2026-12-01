@@ -19,7 +19,7 @@ class CategoryModel extends Model
       $request->execute();
 
       return $request->fetchAll();
-    } catch (Exception $e) {
+    } catch (\PDOException $e) {
       return null;
     }
   }

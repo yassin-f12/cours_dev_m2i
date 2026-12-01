@@ -210,7 +210,7 @@ class MovieCtrl
       return;
     }
 
-    $this->findCategory($movie['genres']);
+    $category = $this->findCategory($movie['genres']);
   }
 
   private function findCategory(array $genres): array | null

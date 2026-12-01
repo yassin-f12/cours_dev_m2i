@@ -13,7 +13,7 @@
           </li>
 
           <li class="nav-item">
-            <a class="nav-link <?= $page === 'movie' && $action === 'add' ? 'active' : '' ?>" href="?page=movie&action=add">Ajouter</a>
+            <a class="nav-link <?= $page === 'movie' && $action === 'addMovie' ? 'active' : '' ?>" href="?page=movie&action=addMovie">Ajouter</a>
           </li>
 
           <li class="nav-item">

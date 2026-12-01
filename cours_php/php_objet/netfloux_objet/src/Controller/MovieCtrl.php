@@ -6,10 +6,15 @@ class MovieCtrl
 {
   private array $movies = [];
   private array $categories = [];
+  private array $searchResult = [];
+
   private string | null $msgError = null;
   private string | null $msgSuccess = null;
+  private string $search = "";
+
   public MovieModel $movieModel;
   public CategoryModel $categoryModel;
+  private OmdbService $omdbService;
 
   public function __construct()
   {
@@ -19,6 +24,7 @@ class MovieCtrl
 
   public function manage(): void
   {
+
     $action = filter_input(INPUT_GET, "action");
 
     if ($action === 'list') {
@@ -29,6 +35,8 @@ class MovieCtrl
       $this->updateStatus();
     } elseif ($action === 'rank') {
       $this->updateRank();
+    } elseif ($action === 'addMovie') {
+      $this->addMovie();
     } else {
       require_once 'src/view/home.php';
     }
@@ -140,5 +148,28 @@ class MovieCtrl
     }
 
     $this->showDetails();
+  }
+
+  private function addMovie(): void
+  {
+    $this->searchOmdb();
+    require_once "src/view/addMovie.php";
+  }
+
+  private function searchOmdb(): void
+  {
+    $search = filter_input(INPUT_GET, "search");
+    $this->search = is_string($search) ? trim($search) : "";
+
+    if ($this->search == '') {
+      return;
+    }
+
+    $this->omdbService = new OmdbService();
+    $this->searchResult = $this->omdbService->search($this->search);
+
+    if (empty($this->searchResult)) {
+      $this->msgError = "Aucun film trouvé pour : $this->search";
+    }
   }
 }

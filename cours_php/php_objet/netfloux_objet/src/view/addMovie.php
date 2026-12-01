@@ -19,7 +19,8 @@ require_once 'src/view/partial/_alert.php';
           type="text"
           name="search"
           class="form-control"
-          placeholder="Ex. : Interstellar">
+          placeholder="Ex. : Interstellar"
+          value="<?= htmlspecialchars($this->search) ?>">
 
         <span class="input-group-btn">
           <button class="btn btn-primary" type="submit">
@@ -56,9 +57,10 @@ require_once 'src/view/partial/_alert.php';
                 <?= htmlspecialchars($movie['Year']) ?>
               </p>
 
-              <a href="#" class="btn btn-primary">
-                Ajouter
-              </a>
+              <form action="?page=movie&action=addMovie" method="post">
+                <input type="hidden" name="imdbID" value="<?= htmlspecialchars($movie['imdbID']) ?>">
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+              </form>
             </div>
 
           </div>

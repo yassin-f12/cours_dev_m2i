@@ -6,7 +6,7 @@ class CategoryModel extends Model
 {
   protected string $table = "category";
 
-  public function getAllCategories(): array | null
+  public function getAllCategories(): array | false | null
   {
     try {
       $request = $this->pdo->prepare(

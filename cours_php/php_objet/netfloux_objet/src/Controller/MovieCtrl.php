@@ -7,6 +7,18 @@ class MovieCtrl
   private array $movies = [];
   private array $categories = [];
   private array $searchResult = [];
+  private array $omdbGenres = [
+    'Action'    => 'Action',
+    'Adventure' => 'Aventure',
+    'Comedy'    => 'Comédie',
+    'Drama'     => 'Drame',
+    'Horror'    => 'Horreur',
+    'Romance'   => 'Romance',
+    'Sci-Fi'    => 'SF',
+    'Thriller'  => 'Thriller',
+    'Western'   => 'Western',
+    'Fantasy'   => 'Fantastique',
+  ];
 
   private string | null $msgError = null;
   private string | null $msgSuccess = null;
@@ -152,6 +164,23 @@ class MovieCtrl
 
   private function addMovie(): void
   {
+    $this->omdbService = new OmdbService();
+    $categories = $this->categoryModel->getAllCategories();
+
+    if ($categories === null) {
+      $this->msgError = "Impossible de récupérer les catégories.";
+      $this->categories = [];
+    } else {
+      $this->categories = $categories;
+    }
+
+    $imdbId = filter_input(INPUT_POST, "imdbID");
+
+    if (is_string($imdbId)) {
+      $this->addMovieFromOmdb(trim($imdbId));
+    }
+
+
     $this->searchOmdb();
     require_once "src/view/addMovie.php";
   }
@@ -165,11 +194,37 @@ class MovieCtrl
       return;
     }
 
-    $this->omdbService = new OmdbService();
     $this->searchResult = $this->omdbService->search($this->search);
 
     if (empty($this->searchResult)) {
       $this->msgError = "Aucun film trouvé pour : $this->search";
     }
+  }
+
+  private function addMovieFromOmdb(string $imdbId): void
+  {
+    $movie = $this->omdbService->getMovie($imdbId);
+
+    if ($movie === null) {
+      $this->msgError = "Ce film est introuvable sur OMDb";
+      return;
+    }
+
+    $this->findCategory($movie['genre']);
+  }
+
+  private function findCategory(array $genres): array | null
+  {
+    foreach ($genres as $genre) {
+      $categoryName = $this->omdbGenres[$genre] ?? null;
+
+      foreach ($this->categories as $category) {
+        if ($category['category_name'] === $categoryName) {
+          return $category;
+        }
+      }
+    }
+
+    return null;
   }
 }

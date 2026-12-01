@@ -6,19 +6,60 @@ class MovieModel extends Model
 {
   protected string $table = "movie";
 
-  public function getAllMovies(): array | null
-  {
+  public function getAllMovies(
+    string $search = '',
+    string $category = '',
+    string $year = '',
+    string $status = '',
+    string $sort = 'title_asc'
+  ): array | null {
     try {
-      $request = $this->pdo->prepare(
-        'SELECT movie.*, category.cat_name
-        FROM movie
-        INNER JOIN category ON movie.id_category = category.id'
-      );
-      $request->execute();
+      $request = "
+      SELECT movie.*, category.cat_name
+      FROM movie
+      INNER JOIN category ON movie.id_category = category.id
+      WHERE 1 = 1
+    ";
 
-      $result = $request->fetchAll();
+      $params = [];
 
-      return $result;
+      if ($search !== '') {
+        $request .= " AND movie.title LIKE ?";
+        $params[] = "%$search%";
+      }
+
+      if (is_numeric($category) && $category > 0) {
+        $request .= " AND movie.id_category = ?";
+        $params[] = $category;
+      }
+
+      if (ctype_digit($year) && strlen($year) === 4) {
+        $request .= " AND movie.movie_year = ?";
+        $params[] = $year;
+      }
+
+      if (isset($_SESSION['user']) && in_array($status, ['0', '1'], true)) {
+        $request .= " AND movie.is_watched = ?";
+        $params[] = $status;
+      }
+
+      $sortOptions = [
+        'title_asc' => 'movie.title ASC',
+        'title_desc' => 'movie.title DESC',
+        'year_desc' => 'movie.movie_year DESC',
+        'year_asc' => 'movie.movie_year ASC',
+        'duration_asc' => 'movie.movie_time ASC',
+        'duration_desc' => 'movie.movie_time DESC'
+      ];
+
+      $orderBy = $sortOptions[$sort] ?? 'movie.title ASC';
+
+      $request .= " ORDER BY " . $orderBy;
+
+      $request = $this->pdo->prepare($request);
+      $request->execute($params);
+
+      return $request->fetchAll();
     } catch (Exception $e) {
       return null;
     }

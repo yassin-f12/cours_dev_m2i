@@ -4,6 +4,8 @@ require_once 'src/view/partial/_header.php';
 require_once 'src/view/partial/_alert.php';
 ?>
 
+<?php require_once 'src/view/partial/_filters.php'; ?>
+
 <h1 class="mb-4">Liste des films</h1>
 
 <?php if (count($this->movies) > 0) { ?>

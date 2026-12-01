@@ -5,14 +5,16 @@ declare(strict_types=1);
 class MovieCtrl
 {
   private array $movies = [];
+  private array $categories = [];
   private string | null $msgError = null;
   private string | null $msgSuccess = null;
   public MovieModel $movieModel;
-
+  public CategoryModel $categoryModel;
 
   public function __construct()
   {
     $this->movieModel = new MovieModel();
+    $this->categoryModel = new CategoryModel();
   }
 
   public function manage(): void
@@ -34,13 +36,27 @@ class MovieCtrl
 
   private function showMovies(): void
   {
+    $search = trim($_GET['search'] ?? '');
+    $category = $_GET['category'] ?? '';
+    $year = $_GET['year'] ?? '';
+    $status = $_GET['status'] ?? '';
+    $sort = $_GET['sort'] ?? 'title_asc';
 
-    $temp = $this->movieModel->getAllMovies();
+    $categories = $this->categoryModel->getAllCategories();
+
+    $temp = $this->movieModel->getAllMovies(
+      $search,
+      $category,
+      $year,
+      $status,
+      $sort
+    );
 
     if ($temp === null) {
-      $this->msgError = 'Impossible de récupérer les films pour le moment';
+      $this->msgError = 'Impossible de récupérer les films pour le moment.';
     } else {
       $this->movies = $temp;
+
       if (count($this->movies) > 0) {
         $nbrMovies = count($this->movies);
         $plus = $nbrMovies > 1 ? 's' : '';

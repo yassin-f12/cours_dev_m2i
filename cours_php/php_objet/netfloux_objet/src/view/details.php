@@ -65,7 +65,7 @@ require_once 'src/view/partial/_alert.php';
             <?= $movie['rank'] == 0 ? 'Non noté' : $movie['rank'] . ' / 5' ?>
           </p>
           <?php if (isset($_SESSION['user'])) { ?>
-            <form action="" method="POST" class="mb-3">
+            <form action="?page=movie&action=rank&id=<?= $movie['id'] ?>" method="POST" class="mb-3">
               <div class="form-group">
                 <label for="rank">Note du film</label>
                 <select name="rank" id="rank" class="form-control">
@@ -87,7 +87,7 @@ require_once 'src/view/partial/_alert.php';
           <?php } ?>
 
           <?php if (isset($_SESSION['user'])) { ?>
-            <form action="" method="POST" class="mb-3">
+            <form action="?page=movie&action=status&id=<?= $movie['id'] ?>" method="POST" class="mb-3">
               <?php if ($movie['is_watched'] == 0) { ?>
                 <button type="submit" name="toggle_watched" class="btn btn-success">
                   Marquer comme vu

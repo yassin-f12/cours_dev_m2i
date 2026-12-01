@@ -41,4 +41,33 @@ class MovieModel extends Model
       return null;
     }
   }
+
+  public function changeStatus(int $id): bool
+  {
+    try {
+      $request = $this->pdo->prepare(
+        "UPDATE movie
+        SET is_watched = 1 - is_watched
+        WHERE id = ?"
+      );
+      return $request->execute([$id]);
+    } catch (Exception $e) {
+      return false;
+    }
+  }
+
+  public function changeRank(int $rank, int $id): bool
+  {
+    try {
+      $request = $this->pdo->prepare(
+        "UPDATE movie
+        SET `rank` = ?
+        WHERE id = ?"
+      );
+      $result = $request->execute([$rank, $id]);
+      return $result;
+    } catch (Exception $e) {
+      return false;
+    }
+  }
 }

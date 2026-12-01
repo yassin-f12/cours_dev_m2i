@@ -23,6 +23,10 @@ class MovieCtrl
       $this->showMovies();
     } elseif ($action === 'details') {
       $this->showDetails();
+    } elseif ($action === 'status') {
+      $this->updateStatus();
+    } elseif ($action === 'rank') {
+      $this->updateRank();
     } else {
       require_once 'src/view/home.php';
     }
@@ -66,5 +70,59 @@ class MovieCtrl
     }
 
     require_once "src/view/details.php";
+  }
+
+  private function updateStatus(): void
+  {
+    $id = filter_input(INPUT_GET, "id");
+
+    if (!$id || filter_var($id, FILTER_VALIDATE_INT) === false) {
+      $this->msgError = "Identifiant du film invalide.";
+    } elseif (!isset($_SESSION['user'])) {
+      $this->msgError = "Vous devez être connecté pour modifier le statut.";
+    } elseif (!isset($_POST['toggle_watched'])) {
+      $this->msgError = "Action invalide.";
+    } else {
+      $result = $this->movieModel->changeStatus((int)$id);
+
+      if ($result === false) {
+        $this->msgError = "Impossible de modifier le statut du film.";
+      } else {
+        $this->msgSuccess = "Le statut du film a bien été modifié.";
+      }
+    }
+
+    $this->showDetails();
+  }
+
+  private function updateRank(): void
+  {
+    $id = filter_input(INPUT_GET, "id");
+
+    if (!$id || filter_var($id, FILTER_VALIDATE_INT) === false) {
+      $this->msgError = "Identifiant du film invalide.";
+    } elseif (!isset($_SESSION['user'])) {
+      $this->msgError = "Vous devez être connecté pour modifier la note.";
+    } elseif (!isset($_POST['save_rank'])) {
+      $this->msgError = "Action invalide.";
+    } else {
+      $rank = filter_var($_POST['rank'], FILTER_VALIDATE_INT, [
+        'options' => ['min_range' => 1, 'max_range' => 5]
+      ]);
+
+      if ($rank === false) {
+        $this->msgError = "La note doit être un nombre entier entre 1 et 5.";
+      } else {
+        $result = $this->movieModel->changeRank($rank, (int) $id);
+
+        if ($result === false) {
+          $this->msgError = "Impossible de modifier la note du film.";
+        } else {
+          $this->msgSuccess = "La note du film a bien été modifiée.";
+        }
+      }
+    }
+
+    $this->showDetails();
   }
 }

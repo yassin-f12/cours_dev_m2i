@@ -6,20 +6,20 @@ require_once 'src/view/partial/_alert.php';
 
 <h1 class="mb-4">Liste des films</h1>
 
-<?php if ($nbrMovies > 0) { ?>
+<?php if (count($this->movies) > 0) { ?>
   <div class="row">
-    <?php foreach ($movies as $movie) { ?>
+    <?php foreach ($this->movies as $movie) { ?>
       <div class="col-md-4 mb-4">
         <div class="card h-100 position-relative">
           <?php if (!empty($movie['picture'])) { ?>
             <div class="movie-image">
               <img
-                src="public/picture/<?= htmlspecialchars($movie['picture']) ?>"
+                src="src/public/pictures/<?= htmlspecialchars($movie['picture']) ?>"
                 class="movie-image-background"
                 alt=""
                 aria-hidden="true">
               <img
-                src="public/picture/<?= htmlspecialchars($movie['picture']) ?>"
+                src="src/public/pictures/<?= htmlspecialchars($movie['picture']) ?>"
                 class="movie-image-poster"
                 alt="<?= htmlspecialchars($movie['title']) ?>">
             </div>
@@ -91,7 +91,7 @@ require_once 'src/view/partial/_alert.php';
             <?php } ?>
 
             <div class="d-flex justify-content-between">
-              <a href="?page=details&id=<?= $movie['id'] ?>" class="btn btn-primary">
+              <a href="?page=movie&action=details&id=<?= $movie['id'] ?>" class="btn btn-primary">
                 Voir détails
               </a>
               <?php if (!empty($movie['trailer'])) { ?>

@@ -12,7 +12,7 @@ require_once 'src/view/partial/_header.php';
   </p>
 
   <div class="mt-4">
-    <a href="?page=list" class="btn btn-dark btn-lg mr-2">
+    <a href="?page=movie&action=list" class="btn btn-dark btn-lg mr-2">
       <i class="fas fa-film mr-2"></i>
       Découvrir les films
     </a>

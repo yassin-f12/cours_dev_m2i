@@ -42,7 +42,7 @@ class MovieCtrl
     $status = $_GET['status'] ?? '';
     $sort = $_GET['sort'] ?? 'title_asc';
 
-    $categories = $this->categoryModel->getAllCategories();
+    $this->categories = $this->categoryModel->getAllCategories() ?? [];
 
     $temp = $this->movieModel->getAllMovies(
       $search,

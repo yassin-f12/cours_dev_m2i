@@ -52,7 +52,7 @@ class OmdbService
       'summary' => $data['Plot'],
       'year' => (int) $data['Year'],
       'time' => $minutes > 0 ? $minutes : null,
-      'genre' => explode(',', $data['Genre']),
+      'genres' => explode(',', $data['Genre']),
       'picture' => $data['Poster'] !== 'N/A' ? $data['Poster'] : null,
     ];
   }

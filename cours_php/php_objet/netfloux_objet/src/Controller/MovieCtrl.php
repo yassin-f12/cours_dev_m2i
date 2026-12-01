@@ -210,7 +210,7 @@ class MovieCtrl
       return;
     }
 
-    $this->findCategory($movie['genre']);
+    $this->findCategory($movie['genres']);
   }
 
   private function findCategory(array $genres): array | null
@@ -219,7 +219,7 @@ class MovieCtrl
       $categoryName = $this->omdbGenres[$genre] ?? null;
 
       foreach ($this->categories as $category) {
-        if ($category['category_name'] === $categoryName) {
+        if ($category['cat_name'] === $categoryName) {
           return $category;
         }
       }

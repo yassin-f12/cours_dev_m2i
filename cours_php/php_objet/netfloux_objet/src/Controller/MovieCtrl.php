@@ -166,6 +166,12 @@ class MovieCtrl
 
   private function addMovie(): void
   {
+    if (!isset($_SESSION['user'])) {
+      $this->msgError = "Vous devez être connecté pour ajouter un film.";
+      require_once 'src/view/signin.php';
+      return;
+    }
+
     $this->omdbService = new OmdbService();
     $categories = $this->categoryModel->getAllCategories();
 
@@ -205,6 +211,12 @@ class MovieCtrl
 
   private function addMovieFromOmdb(string $imdbId): void
   {
+    if (!isset($_SESSION['user'])) {
+      $this->msgError = "Vous devez être connecté pour ajouter un film.";
+      require_once 'src/view/signin.php';
+      exit;
+    }
+
     $movie = $this->omdbService->getMovie($imdbId);
 
     if ($movie === null) {

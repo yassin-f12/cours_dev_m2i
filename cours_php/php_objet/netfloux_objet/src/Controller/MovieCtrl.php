@@ -212,9 +212,22 @@ class MovieCtrl
       return;
     }
 
+    if ($this->movieModel->movieExists($imdbId)) {
+      $this->msgError = "Le film " . $movie['title'] . " existe déjà dans votre bibliothèque.";
+      return;
+    }
+
     $category = $this->findCategory($movie['genres']);
 
-    $added = $this->movieModel->addMovie($movie['title'], $movie['summary'], $movie['year'], $movie['time'], $movie['picture'], $category['id'] ?? null);
+    $added = $this->movieModel->addMovie(
+      $movie['title'],
+      $movie['summary'],
+      $movie['year'],
+      $movie['time'],
+      $movie['picture'],
+      $category['id'] ?? null,
+      $imdbId
+    );
 
     if ($added) {
       $this->msgSuccess = "Film " . $movie['title'] . " ajouté" . ($category ? ' dans la catégorie ' . $category['cat_name'] : ', sans catégorie.');

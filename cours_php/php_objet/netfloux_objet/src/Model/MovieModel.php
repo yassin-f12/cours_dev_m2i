@@ -6,7 +6,7 @@ class MovieModel extends Model
 {
   protected string $table = "movie";
 
-  public function addMovie(string $title, string $summary, int $year, int | null $minutes, string | null $picture, int | null $category): bool
+  public function addMovie(string $title, string $summary, int $year, int | null $minutes, string | null $picture, int | null $category, string $imdbId): bool
   {
     try {
       $request = $this->pdo->prepare(
@@ -16,8 +16,9 @@ class MovieModel extends Model
         movie_year,
         movie_time,
         picture,
-        id_category
-      ) VALUES (?, ?, ?, ?, ?, ?)"
+        id_category,
+        imdb_id
+      ) VALUES (?, ?, ?, ?, ?, ?, ?)"
       );
 
       return $request->execute([
@@ -26,7 +27,8 @@ class MovieModel extends Model
         $year,
         $minutes,
         $picture,
-        $category
+        $category,
+        $imdbId
       ]);
     } catch (\PDOException $e) {
       return false;
@@ -149,6 +151,23 @@ class MovieModel extends Model
       $request->execute([$id]);
 
       return $request->rowCount() > 0;
+    } catch (\PDOException $e) {
+      return false;
+    }
+  }
+
+  public function movieExists(string $imdbId): bool
+  {
+    try {
+      $request = $this->pdo->prepare(
+        "SELECT COUNT(*)
+      FROM movie
+      WHERE imdb_id = ?"
+      );
+
+      $request->execute([$imdbId]);
+
+      return (int) $request->fetchColumn() > 0;
     } catch (\PDOException $e) {
       return false;
     }

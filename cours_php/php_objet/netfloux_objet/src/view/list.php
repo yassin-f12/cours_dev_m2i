@@ -42,7 +42,7 @@ require_once 'src/view/partial/_alert.php';
               <?= htmlspecialchars($movie['title']) ?>
             </h5>
             <p class="card-text">
-              <?= htmlspecialchars($movie['cat_name']) ?>
+              <?= htmlspecialchars($movie['cat_name'] ?? 'Sans catégorie') ?>
             </p>
             <div class="card-text d-flex justify-content-between align-items-center mb-3">
               <small class="text-muted">
@@ -109,10 +109,12 @@ require_once 'src/view/partial/_alert.php';
 
               <?php if (isset($_SESSION['user'])) { ?>
                 <form
-                  action="?page=delete"
+                  action="?page=movie&action=delete"
                   method="POST"
                   onsubmit="return confirm('Voulez-vous vraiment supprimer ce film ?')">
+
                   <input type="hidden" name="id" value="<?= $movie['id'] ?>">
+
                   <button type="submit" class="btn btn-danger">
                     <i class="fas fa-trash"></i>
                   </button>

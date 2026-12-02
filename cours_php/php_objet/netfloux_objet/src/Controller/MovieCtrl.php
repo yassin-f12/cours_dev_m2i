@@ -13,8 +13,8 @@ class MovieCtrl
     'Comedy'    => 'Comédie',
     'Drama'     => 'Drame',
     'Horror'    => 'Horreur',
-    'Romance'   => 'Romance',
-    'Sci-Fi'    => 'SF',
+    'Romance'   => 'Romantique',
+    'Sci-Fi'    => 'Science-fiction',
     'Thriller'  => 'Thriller',
     'Western'   => 'Western',
     'Fantasy'   => 'Fantastique',
@@ -49,6 +49,8 @@ class MovieCtrl
       $this->updateRank();
     } elseif ($action === 'addMovie') {
       $this->addMovie();
+    } elseif ($action === 'delete') {
+      $this->deleteMovie();
     } else {
       require_once 'src/view/home.php';
     }
@@ -216,6 +218,9 @@ class MovieCtrl
 
     if ($added) {
       $this->msgSuccess = "Film " . $movie['title'] . " ajouté" . ($category ? ' dans la catégorie ' . $category['cat_name'] : ', sans catégorie.');
+
+      header('Location: index.php?page=movie&action=list');
+      exit;
     } else {
       $this->msgError = "Le film " . $movie['title'] . " n'a pas pu être enregistré.";
     }
@@ -224,7 +229,12 @@ class MovieCtrl
   private function findCategory(array $genres): array | null
   {
     foreach ($genres as $genre) {
+      $genre = trim($genre);
       $categoryName = $this->omdbGenres[$genre] ?? null;
+
+      if ($categoryName === null) {
+        continue;
+      }
 
       foreach ($this->categories as $category) {
         if ($category['cat_name'] === $categoryName) {
@@ -234,5 +244,27 @@ class MovieCtrl
     }
 
     return null;
+  }
+
+  private function deleteMovie(): void
+  {
+    $id = filter_input(INPUT_POST, "id");
+
+    if (!isset($_SESSION['user'])) {
+      $this->msgError = "Vous devez être connecté pour supprimer un film.";
+    } elseif ($id === false || $id === null || $id <= 0) {
+      $this->msgError = "Identifiant du film invalide.";
+    } else {
+      $result = $this->movieModel->deleteMovie((int) $id);
+
+      if ($result) {
+        $this->msgSuccess = "Le film a bien été supprimé.";
+      } else {
+        $this->msgError = "Impossible de supprimer ce film.";
+      }
+    }
+
+    header('Location: index.php?page=movie&action=list');
+    exit;
   }
 }

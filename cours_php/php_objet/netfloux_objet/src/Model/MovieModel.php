@@ -138,4 +138,19 @@ class MovieModel extends Model
       return false;
     }
   }
+
+  public function deleteMovie(int $id): bool
+  {
+    try {
+      $request = $this->pdo->prepare(
+        "DELETE FROM movie WHERE id = ?"
+      );
+
+      $request->execute([$id]);
+
+      return $request->rowCount() > 0;
+    } catch (\PDOException $e) {
+      return false;
+    }
+  }
 }

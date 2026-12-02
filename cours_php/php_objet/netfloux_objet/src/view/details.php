@@ -109,7 +109,7 @@ require_once 'src/view/partial/_alert.php';
           </p>
 
           <div class="d-flex align-items-center flex-wrap">
-            <?php if (!empty($movie['trailer'])) { ?>
+            <!-- <?php if (!empty($movie['trailer'])) { ?>
               <a
                 href="https://www.youtube.com/watch?v=<?= htmlspecialchars($movie['trailer']) ?>"
                 target="_blank"
@@ -118,17 +118,17 @@ require_once 'src/view/partial/_alert.php';
                 <i class="fa-brands fa-youtube mr-1"></i>
                 Bande-annonce
               </a>
-            <?php } ?>
+            <?php } ?> -->
 
             <?php if (isset($_SESSION['user'])) { ?>
-              <a
+              <!-- <a
                 href="?page=add&id=<?= $movie['id'] ?>"
                 class="btn btn-warning mr-2 mb-2">
                 <i class="fa-solid fa-pen"></i>
                 Modifier
-              </a>
+              </a> -->
 
-              <form action="?page=delete" method="POST" class="mr-2 mb-2"
+              <form action="?page=movie&action=delete" method="POST" class="mr-2 mb-2"
                 onsubmit="return confirm('Voulez-vous vraiment supprimer ce film ?')">
                 <input type="hidden" name="id" value="<?= $movie['id'] ?>">
                 <button type="submit" class="btn btn-danger">
@@ -143,7 +143,7 @@ require_once 'src/view/partial/_alert.php';
             </a>
           </div>
 
-          <?php if (!empty($movie['trailer'])) { ?>
+          <!-- <?php if (!empty($movie['trailer'])) { ?>
             <div class="mt-3 mb-3">
               <h5>Bande annonce</h5>
               <iframe
@@ -155,7 +155,7 @@ require_once 'src/view/partial/_alert.php';
                 allowfullscreen>
               </iframe>
             </div>
-          <?php } ?>
+          <?php } ?> -->
         </div>
       </div>
     </div>

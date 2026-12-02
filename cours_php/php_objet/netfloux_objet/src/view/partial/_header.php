@@ -20,13 +20,13 @@
             <a class="nav-link <?= $page === 'movie' && $action === 'list' ? 'active' : '' ?>" href="?page=movie&action=list">Liste</a>
           </li>
 
-          <?php if (isset($_SESSION['user']) && $_SESSION['user']['user_is_admin'] === 1) { ?>
+          <!-- <?php if (isset($_SESSION['user']) && $_SESSION['user']['user_is_admin'] === 1) { ?>
             <li class="nav-item">
               <a class="nav-link <?= $page === 'category' ? 'active' : '' ?>" href="?page=category">
                 Catégories
               </a>
             </li>
-          <?php } ?>
+          <?php } ?> -->
 
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

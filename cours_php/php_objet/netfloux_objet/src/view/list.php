@@ -83,7 +83,7 @@ require_once 'src/view/partial/_alert.php';
               </div>
             </div>
 
-            <?php if (isset($_SESSION['user'])) { ?>
+            <!-- <?php if (isset($_SESSION['user'])) { ?>
               <a
                 href="?page=add&id=<?= $movie['id'] ?>"
                 class="btn btn-light position-absolute"
@@ -91,13 +91,13 @@ require_once 'src/view/partial/_alert.php';
                 title="Modifier le film">
                 <i class="fa-solid fa-pen"></i>
               </a>
-            <?php } ?>
+            <?php } ?> -->
 
             <div class="d-flex justify-content-between">
               <a href="?page=movie&action=details&id=<?= $movie['id'] ?>" class="btn btn-primary">
                 Voir détails
               </a>
-              <?php if (!empty($movie['trailer'])) { ?>
+              <!-- <?php if (!empty($movie['trailer'])) { ?>
                 <a
                   href="https://www.youtube.com/watch?v=<?= htmlspecialchars($movie['trailer']) ?>"
                   target="_blank"
@@ -105,7 +105,7 @@ require_once 'src/view/partial/_alert.php';
                   class="btn btn-info">
                   Bande-annonce
                 </a>
-              <?php } ?>
+              <?php } ?> -->
 
               <?php if (isset($_SESSION['user'])) { ?>
                 <form

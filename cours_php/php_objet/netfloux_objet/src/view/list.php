@@ -16,12 +16,12 @@ require_once 'src/view/partial/_alert.php';
           <?php if (!empty($movie['picture'])) { ?>
             <div class="movie-image">
               <img
-                src="src/public/pictures/<?= htmlspecialchars($movie['picture']) ?>"
+                src="<?= htmlspecialchars($movie['picture']) ?>"
                 class="movie-image-background"
                 alt=""
                 aria-hidden="true">
               <img
-                src="src/public/pictures/<?= htmlspecialchars($movie['picture']) ?>"
+                src="<?= htmlspecialchars($movie['picture']) ?>"
                 class="movie-image-poster"
                 alt="<?= htmlspecialchars($movie['title']) ?>">
             </div>
@@ -46,23 +46,24 @@ require_once 'src/view/partial/_alert.php';
             </p>
             <div class="card-text d-flex justify-content-between align-items-center mb-3">
               <small class="text-muted">
-                <?= htmlspecialchars($movie['movie_year'] ?? 'Année inconnue') ?> -
-                <?php
-                if (!empty($movie['movie_time'])) {
-                  $hours = (int) substr($movie['movie_time'], 0, 2);
-                  $minutes = (int) substr($movie['movie_time'], 3, 2);
+                <p class="card-text">
+                  <?= htmlspecialchars((string) $movie['movie_year']) ?>
+                  <span>-</span>
+                  <?php
+                  if ($movie['movie_time'] !== null) {
+                    $hours = intdiv((int) $movie['movie_time'], 60);
+                    $minutes = (int) $movie['movie_time'] % 60;
 
-                  if ($hours > 0 && $minutes > 0) {
-                    echo $hours . 'h' . $minutes;
-                  } elseif ($hours > 0) {
-                    echo $hours . 'h';
+                    if ($hours > 0) {
+                      echo $hours . 'h' . str_pad((string) $minutes, 2, '0', STR_PAD_LEFT);
+                    } else {
+                      echo $minutes . 'min';
+                    }
                   } else {
-                    echo $minutes . 'min';
+                    echo 'Inconnue';
                   }
-                } else {
-                  echo 'Durée inconnue';
-                }
-                ?>
+                  ?>
+                </p>
               </small>
 
               <div class="movie-rating">

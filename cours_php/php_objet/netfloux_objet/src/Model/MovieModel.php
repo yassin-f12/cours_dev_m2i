@@ -44,7 +44,7 @@ class MovieModel extends Model
       $request = "
       SELECT movie.*, category.cat_name
       FROM movie
-      INNER JOIN category ON movie.id_category = category.id
+      LEFT JOIN category ON movie.id_category = category.id
       WHERE 1 = 1
     ";
 
@@ -98,7 +98,7 @@ class MovieModel extends Model
       $request = $this->pdo->prepare(
         "SELECT movie.*, category.cat_name
         FROM movie
-        INNER JOIN category ON movie.id_category = category.id
+        LEFT JOIN category ON movie.id_category = category.id
         WHERE movie.id = ? "
       );
       $request->execute([$id]);

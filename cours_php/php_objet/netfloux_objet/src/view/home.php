@@ -18,7 +18,7 @@ require_once 'src/view/partial/_header.php';
     </a>
 
     <?php if (isset($_SESSION['user'])) { ?>
-      <a href="?page=movie&action=addmovie" class="btn btn-outline-dark btn-lg">
+      <a href="?page=movie&action=addMovie" class="btn btn-outline-dark btn-lg">
         <i class="fas fa-plus mr-2"></i>
         Ajouter un film
       </a>

@@ -12,12 +12,12 @@ require_once 'src/view/partial/_alert.php';
         <?php if (!empty($movie['picture'])) { ?>
           <div class="movie-details-image">
             <img
-              src="src/public/pictures/<?= htmlspecialchars($movie['picture']) ?>"
+              src="<?= htmlspecialchars($movie['picture']) ?>"
               class="movie-details-background"
               alt=""
               aria-hidden="true">
             <img
-              src="src/public/pictures/<?= htmlspecialchars($movie['picture']) ?>"
+              src="<?= htmlspecialchars($movie['picture']) ?>"
               class="movie-details-poster"
               alt="<?= htmlspecialchars($movie['title']) ?>">
           </div>
@@ -44,9 +44,9 @@ require_once 'src/view/partial/_alert.php';
           <p>
             <strong>Durée :</strong>
             <?php
-            if (!empty($movie['movie_time'])) {
-              $hours = (int) substr($movie['movie_time'], 0, 2);
-              $minutes = (int) substr($movie['movie_time'], 3, 2);
+            if ($movie['movie_time'] !== null) {
+              $hours = intdiv((int) $movie['movie_time'], 60);
+              $minutes = (int) $movie['movie_time'] % 60;
 
               if ($hours > 0 && $minutes > 0) {
                 echo $hours . 'h' . $minutes;
@@ -60,9 +60,8 @@ require_once 'src/view/partial/_alert.php';
             }
             ?>
           </p>
-          <p>
-            <strong>Note :</strong>
-            <?= $movie['rank'] == 0 ? 'Non noté' : $movie['rank'] . ' / 5' ?>
+          <strong>Note :</strong>
+          <?= $movie['rank'] == 0 ? 'Non noté' : $movie['rank'] . ' / 5' ?>
           </p>
           <?php if (isset($_SESSION['user'])) { ?>
             <form action="?page=movie&action=rank&id=<?= $movie['id'] ?>" method="POST" class="mb-3">

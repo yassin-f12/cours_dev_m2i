@@ -211,6 +211,14 @@ class MovieCtrl
     }
 
     $category = $this->findCategory($movie['genres']);
+
+    $added = $this->movieModel->addMovie($movie['title'], $movie['summary'], $movie['year'], $movie['time'], $movie['picture'], $category['id'] ?? null);
+
+    if ($added) {
+      $this->msgSuccess = "Film " . $movie['title'] . " ajouté" . ($category ? ' dans la catégorie ' . $category['cat_name'] : ', sans catégorie.');
+    } else {
+      $this->msgError = "Le film " . $movie['title'] . " n'a pas pu être enregistré.";
+    }
   }
 
   private function findCategory(array $genres): array | null

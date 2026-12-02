@@ -1,5 +1,6 @@
 </main>
-<footer class="bg-dark text-white text-center py-4 mt-5">
+
+<footer class="text-white text-center mt-5 netfloux-footer">
   <div class="container">
     <h5 class="mb-2">Netfloux</h5>
     <p class="text-muted mb-2">

@@ -7,9 +7,10 @@ require_once 'src/view/partial/_alert.php';
 <form action="?page=user&action=adduser" method="post">
   <div class="row justify-content-center">
     <div class="col-md-6 col-lg-5">
-      <div class="card shadow-sm mt-4">
+      <div class="card shadow-sm mt-4 netfloux-auth-card">
         <div class="card-body p-4">
           <h1 class="h3 text-center mb-4">Créer un compte</h1>
+
           <div class="form-group mb-3">
             <label for="pseudo">Pseudo</label>
             <input
@@ -42,11 +43,15 @@ require_once 'src/view/partial/_alert.php';
               placeholder="Votre mot de passe"
               required>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">
+
+          <button type="submit" class="btn btn-primary btn-block netfloux-auth-button">
             Créer mon compte
           </button>
         </div>
-        <p class="ml-4">Déjà un compte ? <a href="?page=signin">Se connecter</a></p>
+
+        <p class="ml-4 mb-4 netfloux-auth-link">
+          Déjà un compte ? <a href="?page=user&action=signin">Se connecter</a>
+        </p>
       </div>
     </div>
   </div>

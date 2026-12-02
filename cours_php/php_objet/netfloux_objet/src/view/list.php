@@ -12,7 +12,7 @@ require_once 'src/view/partial/_alert.php';
   <div class="row">
     <?php foreach ($this->movies as $movie) { ?>
       <div class="col-md-4 mb-4">
-        <div class="card h-100 position-relative">
+        <div class="card h-100 position-relative border-0 shadow-sm movie-card">
           <?php if (!empty($movie['picture'])) { ?>
             <div class="movie-image">
               <img
@@ -37,11 +37,11 @@ require_once 'src/view/partial/_alert.php';
             </span>
           <?php } ?>
 
-          <div class="card-body">
-            <h5 class="card-title">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title font-weight-bold">
               <?= htmlspecialchars($movie['title']) ?>
             </h5>
-            <p class="card-text">
+            <p class="card-text text-muted">
               <?= htmlspecialchars($movie['cat_name'] ?? 'Sans catégorie') ?>
             </p>
             <div class="card-text d-flex justify-content-between align-items-center mb-3">
@@ -93,7 +93,7 @@ require_once 'src/view/partial/_alert.php';
               </a>
             <?php } ?> -->
 
-            <div class="d-flex justify-content-between">
+            <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
               <a href="?page=movie&action=details&id=<?= $movie['id'] ?>" class="btn btn-primary">
                 Voir détails
               </a>
@@ -115,7 +115,7 @@ require_once 'src/view/partial/_alert.php';
 
                   <input type="hidden" name="id" value="<?= $movie['id'] ?>">
 
-                  <button type="submit" class="btn btn-danger">
+                  <button type="submit" class="btn btn-outline-danger">
                     <i class="fas fa-trash"></i>
                   </button>
                 </form>

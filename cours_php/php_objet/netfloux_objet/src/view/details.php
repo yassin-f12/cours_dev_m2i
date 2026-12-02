@@ -6,7 +6,7 @@ require_once 'src/view/partial/_alert.php';
 
 <?php if ($movie) { ?>
 
-  <div class="card shadow-sm mt-4">
+  <div class="card shadow-sm mt-4 movie-details-card">
     <div class="row no-gutters">
       <div class="col-md-5">
         <?php if (!empty($movie['picture'])) { ?>
@@ -29,8 +29,8 @@ require_once 'src/view/partial/_alert.php';
       </div>
 
       <div class="col-md-7">
-        <div class="card-body">
-          <h1 class="card-title">
+        <div class="card-body movie-details-body">
+          <h1 class="card-title movie-details-title">
             <?= htmlspecialchars($movie['title']) ?>
           </h1>
           <p class="text-muted">
@@ -63,46 +63,50 @@ require_once 'src/view/partial/_alert.php';
           <strong>Note :</strong>
           <?= $movie['rank'] == 0 ? 'Non noté' : $movie['rank'] . ' / 5' ?>
           </p>
-          <?php if (isset($_SESSION['user'])) { ?>
-            <form action="?page=movie&action=rank&id=<?= $movie['id'] ?>" method="POST" class="mb-3">
-              <div class="form-group">
-                <label for="rank">Note du film</label>
-                <select name="rank" id="rank" class="form-control">
-                  <?php if ($movie['rank'] == 0) { ?>
-                    <option value="" selected disabled>Non noté</option>
-                  <?php } ?>
-
-                  <?php for ($i = 1; $i <= 5; $i++) { ?>
-                    <option value="<?= $i ?>" <?= $movie['rank'] == $i ? 'selected' : '' ?>>
-                      <?= $i ?> / 5
-                    </option>
-                  <?php } ?>
-                </select>
-              </div>
-              <button type="submit" name="save_rank" class="btn btn-outline-dark">
-                Enregistrer la note
-              </button>
-            </form>
-          <?php } ?>
 
           <?php if (isset($_SESSION['user'])) { ?>
-            <form action="?page=movie&action=status&id=<?= $movie['id'] ?>" method="POST" class="mb-3">
-              <?php if ($movie['is_watched'] == 0) { ?>
-                <button type="submit" name="toggle_watched" class="btn btn-success">
-                  Marquer comme vu
+            <div class="movie-details-actions">
+
+              <form action="?page=movie&action=rank&id=<?= $movie['id'] ?>" method="POST" class="movie-details-form">
+                <div class="form-group">
+                  <label for="rank">Note du film</label>
+                  <select name="rank" id="rank" class="form-control">
+                    <?php if ($movie['rank'] == 0) { ?>
+                      <option value="" selected disabled>Non noté</option>
+                    <?php } ?>
+
+                    <?php for ($i = 1; $i <= 5; $i++) { ?>
+                      <option value="<?= $i ?>" <?= $movie['rank'] == $i ? 'selected' : '' ?>>
+                        <?= $i ?> / 5
+                      </option>
+                    <?php } ?>
+                  </select>
+                </div>
+                <button type="submit" name="save_rank" class="btn btn-outline-dark">
+                  Enregistrer la note
                 </button>
-              <?php } else { ?>
-                <button type="submit" name="toggle_watched" class="btn btn-warning">
-                  Marquer comme non vu
-                </button>
-              <?php } ?>
-            </form>
+              </form>
+
+              <form action="?page=movie&action=status&id=<?= $movie['id'] ?>" method="POST" class="movie-details-status">
+                <?php if ($movie['is_watched'] == 0) { ?>
+                  <button type="submit" name="toggle_watched" class="btn btn-success">
+                    Marquer comme vu
+                  </button>
+                <?php } else { ?>
+                  <button type="submit" name="toggle_watched" class="btn btn-warning">
+                    Marquer comme non vu
+                  </button>
+                <?php } ?>
+              </form>
+
+            </div>
           <?php } ?>
+
           <hr>
 
-          <h5>Synopsis</h5>
+          <h5 class="movie-details-section-title">Synopsis</h5>
 
-          <p>
+          <p class="movie-details-summary">
             <?= !empty($movie['summary'])
               ? nl2br(htmlspecialchars($movie['summary']))
               : 'Aucun résumé disponible.' ?>

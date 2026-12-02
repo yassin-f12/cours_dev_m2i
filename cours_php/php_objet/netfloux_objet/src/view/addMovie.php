@@ -22,17 +22,16 @@ require_once 'src/view/partial/_alert.php';
           placeholder="Ex. : Interstellar"
           value="<?= htmlspecialchars($this->search) ?>">
 
-        <span class="input-group-btn">
+        <div class="input-group-append">
           <button class="btn btn-primary" type="submit">
             Rechercher
           </button>
-        </span>
+        </div>
       </div>
     </form>
 
   </div>
 </div>
-
 
 <?php if (!empty($this->searchResult)) { ?>
   <div class="movie-search-results">
@@ -57,9 +56,11 @@ require_once 'src/view/partial/_alert.php';
                 <?= htmlspecialchars($movie['Year']) ?>
               </p>
 
-              <form action="?page=movie&action=addMovie" method="post">
+              <form action="?page=movie&action=addMovie" method="post" class="mt-auto">
                 <input type="hidden" name="imdbID" value="<?= htmlspecialchars($movie['imdbID']) ?>">
-                <button type="submit" class="btn btn-primary">Ajouter</button>
+                <button type="submit" class="btn btn-primary btn-block">
+                  Ajouter
+                </button>
               </form>
             </div>
 
@@ -69,7 +70,6 @@ require_once 'src/view/partial/_alert.php';
     </div>
   </div>
 <?php } ?>
-
 
 <?php
 require_once 'src/view/partial/_footer.php';

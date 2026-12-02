@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 session_start();
 
+require_once "src/Core/ControllerInterface.php";
 require_once "config/index.php";
 
 require_once "src/Controller/CategoryCtrl.php";

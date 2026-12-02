@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-class MovieCtrl
+class MovieCtrl implements ControllerInterface
 {
   private array $movies = [];
   private array $categories = [];

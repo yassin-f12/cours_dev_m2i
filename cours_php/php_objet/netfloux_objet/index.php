@@ -18,7 +18,7 @@ require_once "src/Model/CategoryModel.php";
 require_once "src/Model/MovieModel.php";
 require_once "src/Model/UserModel.php";
 
-require_once "src/service/OmdbService.php";
+require_once "src/Service/OmdbService.php";
 
 $page = filter_input(INPUT_GET, 'page');
 
